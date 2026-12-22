@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudadanía Digital y Derechos Ciudadanos | Infografía Interactiva</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (títulos divertidos) y Nunito (texto legible) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sun: #FFD93D;
+      --orange: #FF8C24;
+      --magenta: #FF4E8E;
+      --purple: #9B5DE5;
+      --sky: #38BDF8;
+      --lime: #84CC16;
+      --teal: #14B8A6;
+      --navy: #0F2A56;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #F4F9FF;
+      background-image:
+        radial-gradient(#c7e2ff 1.5px, transparent 1.5px),
+        radial-gradient(#ffe58f 1.2px, transparent 1.2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: var(--navy);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Estilo Sticker / Pop-Art */
+    .sticker-card {
+      border: 3px solid var(--navy);
+      box-shadow: 5px 5px 0px var(--navy);
+      border-radius: 1.5rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .sticker-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 7px 7px 0px var(--navy);
+    }
+
+    .pill-title {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 0 rgba(15, 42, 86, 0.25);
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 1.15rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pop-btn {
+      border: 2.5px solid var(--navy);
+      box-shadow: 3px 3px 0px var(--navy);
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pop-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 4px 5px 0px var(--navy);
+    }
+    .pop-btn:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow: 1px 1px 0px var(--navy);
+    }
+
+    /* Animaciones llamativas */
+    .fade-pop {
+      animation: fadePop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .spin-hover:hover .wheel-slice {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+    }
+
+    /* Rueda Radial Interactiva */
+    .wheel-slice {
+      transform-origin: 250px 250px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+    .wheel-slice:hover {
+      transform: scale(1.045);
+      filter: brightness(1.08);
+    }
+    .wheel-label {
+      pointer-events: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      fill: #0F2A56;
+    }
+
+    /* Tarjetas giratorias 3D (Datos Curiosos) */
+    .flip-card {
+      perspective: 1000px;
+      height: 220px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      border: 3px solid var(--navy);
+      box-shadow: 5px 5px 0px var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Canvas de Confeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Ocultar scrollbar horizontal en barra de navegación */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast / Notificación */
+    #toast {
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- Canvas de Confeti -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Toast / Mensaje flotante (Sin alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 z-50 transform translate-y-28 opacity-0 pointer-events-none">
+    <div class="bg-[#0F2A56] text-white px-5 py-3 rounded-2xl border-3 border-[#FFD93D] shadow-2xl flex items-center gap-3">
+      <span id="toast-icon" class="text-2xl">🎉</span>
+      <p id="toast-message" class="text-sm font-bold"></p>
+    </div>
+  </div>
+
+  <!-- Botón Flotante de Sonido -->
+  <button id="sound-toggle" onclick="toggleSound()" class="fixed bottom-6 left-4 sm:left-6 z-40 pop-btn bg-[#FFD93D] text-[#0F2A56] font-display font-bold px-4 py-2.5 rounded-full flex items-center gap-2 text-sm" title="Activar o silenciar efectos de sonido">
+    <span id="sound-icon" class="text-lg">🔊</span>
+    <span id="sound-label" class="hidden sm:inline">Sonido ON</span>
+  </button>
+
+  <!-- Header y Barra de Navegación Superior -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-[#0F2A56] shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Logo -->
+        <div onclick="switchTab('inicio')" class="flex items-center gap-2.5 cursor-pointer group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#38BDF8] via-[#9B5DE5] to-[#FF4E8E] border-2 border-[#0F2A56] shadow-[2px_2px_0_#0F2A56] flex items-center justify-center text-white text-xl group-hover:rotate-12 transition">
+            🌐
+          </div>
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[#9B5DE5] leading-none">Ética, Legislación y Ciudadanía Digital</p>
+            <h1 class="text-base sm:text-lg font-display font-bold text-[#0F2A56] leading-tight">Ciudadanía Digital 🇪🇨</h1>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso tipo Juego -->
+        <div class="flex items-center gap-2 bg-[#F0F7FF] px-3 py-1.5 rounded-full border-2 border-[#0F2A56]">
+          <span class="text-xs font-extrabold text-[#0F2A56]">⭐ Progreso:</span>
+          <div class="w-24 sm:w-32 h-3 bg-white rounded-full border-2 border-[#0F2A56] overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-[#84CC16] via-[#FFD93D] to-[#FF4E8E] transition-all duration-500" style="width: 14%"></div>
+          </div>
+          <span id="progress-text" class="text-xs font-black text-[#0F2A56]">14%</span>
+        </div>
+      </div>
+
+      <!-- Píldoras de Navegación -->
+      <nav class="mt-2.5 flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Navegación principal">
+        <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-[#FFD93D] text-[#0F2A56]">🎡 Inicio</button>
+        <button onclick="switchTab('guia')" data-tab="guia" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">📚 Guía de Estudio</button>
+        <button onclick="switchTab('cuaderno')" data-tab="cuaderno" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">📓 Cuaderno</button>
+        <button onclick="switchTab('curiosos')" data-tab="curiosos" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">💡 Datos Curiosos</button>
+        <button onclick="switchTab('actividades')" data-tab="actividades" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">📝 Actividades (Tarea)</button>
+        <button onclick="switchTab('evaluacion')" data-tab="evaluacion" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">✅ Evaluación</button>
+        <button onclick="switchTab('practica')" data-tab="practica" class="nav-pill pop-btn whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">🚀 Parte Práctica</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- ===================================================== -->
+    <!-- 1. INICIO: RUEDA RADIAL INTERACTIVA ESTILO INFOGRAFÍA -->
+    <!-- ===================================================== -->
+    <section id="tab-inicio" class="tab-section fade-pop">
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+
+        <!-- Columna Izquierda: Tarjetas ¿Qué es? y Objetivo -->
+        <div class="lg:col-span-3 space-y-5 order-2 lg:order-1">
+          <!-- ¿Qué es? -->
+          <div class="sticker-card bg-[#FFFBEB] p-5 float-slow">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-3xl">💡</span>
+              <span class="pill-title bg-[#FFD93D] !text-[#0F2A56] text-base">¿Qué es?</span>
+            </div>
+            <p class="text-sm font-bold text-[#0F2A56] leading-snug">
+              Ser ciudadano en el siglo XXI es mucho más que tener cédula: es ejercer tus <strong>derechos, deberes y respeto</strong> en Internet, redes sociales y trámites del Estado.
+            </p>
+          </div>
+
+          <!-- Objetivo -->
+          <div class="sticker-card bg-[#F3E8FF] p-5">
+            <div class="mb-2">
+              <span class="pill-title bg-[#9B5DE5] text-sm">🎯 Objetivo</span>
+            </div>
+            <ul class="text-xs sm:text-sm font-bold text-[#0F2A56] space-y-2">
+              <li class="flex items-start gap-2"><span>✔️</span> Aplicar la ciudadanía digital en Ecuador.</li>
+              <li class="flex items-start gap-2"><span>✔️</span> Conocer tus derechos constitucionales.</li>
+              <li class="flex items-start gap-2"><span>✔️</span> Diferenciar libertad de expresión y odio.</li>
+              <li class="flex items-start gap-2"><span>✔️</span> Participar en gobierno electrónico seguro.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Columna Central: LA GRAN RUEDA RADIAL INTERACTIVA -->
+        <div class="lg:col-span-6 flex flex-col items-center justify-center order-1 lg:order-2">
+          <div class="relative w-full max-w-[490px] aspect-square flex items-center justify-center">
+            <svg viewBox="0 0 500 500" class="w-full h-full drop-shadow-[0_10px_0_rgba(15,42,86,0.2)]">
+              <!-- Borde exterior -->
+              <circle cx="250" cy="250" r="244" fill="#FFFFFF" stroke="#0F2A56" stroke-width="6"/>
+
+              <!-- Sector 1: Guía de Estudio (Morado #C084FC) - Top Left to Top -->
+              <g class="wheel-slice" onclick="switchTab('guia')">
+                <path d="M250,250 L250,12 A238,238 0 0,0 44,131 Z" fill="#C084FC" stroke="#0F2A56" stroke-width="4"/>
+                <text x="155" y="108" text-anchor="middle" font-size="34">📚</text>
+                <text x="155" y="135" text-anchor="middle" class="wheel-label" font-size="16">Guía de</text>
+                <text x="155" y="153" text-anchor="middle" class="wheel-label" font-size="16">Estudio</text>
+              </g>
+
+              <!-- Sector 2: Para el Cuaderno (Azul Cielo #7DD3FC) - Top to Top Right -->
+              <g class="wheel-slice" onclick="switchTab('cuaderno')">
+                <path d="M250,250 L456,131 A238,238 0 0,0 250,12 Z" fill="#7DD3FC" stroke="#0F2A56" stroke-width="4"/>
+                <text x="345" y="108" text-anchor="middle" font-size="34">📓</text>
+                <text x="345" y="135" text-anchor="middle" class="wheel-label" font-size="16">Para el</text>
+                <text x="345" y="153" text-anchor="middle" class="wheel-label" font-size="16">Cuaderno</text>
+              </g>
+
+              <!-- Sector 3: Datos Curiosos (Naranja #FDBA74) - Top Right to Bottom Right -->
+              <g class="wheel-slice" onclick="switchTab('curiosos')">
+                <path d="M250,250 L456,369 A238,238 0 0,0 456,131 Z" fill="#FDBA74" stroke="#0F2A56" stroke-width="4"/>
+                <text x="405" y="242" text-anchor="middle" font-size="36">💡</text>
+                <text x="405" y="272" text-anchor="middle" class="wheel-label" font-size="16">Datos</text>
+                <text x="405" y="290" text-anchor="middle" class="wheel-label" font-size="16">Curiosos</text>
+              </g>
+
+              <!-- Sector 4: Actividades Tarea (Turquesa #5EEAD4) - Bottom Right to Bottom -->
+              <g class="wheel-slice" onclick="switchTab('actividades')">
+                <path d="M250,250 L250,488 A238,238 0 0,0 456,369 Z" fill="#5EEAD4" stroke="#0F2A56" stroke-width="4"/>
+                <text x="345" y="380" text-anchor="middle" font-size="34">📝</text>
+                <text x="345" y="408" text-anchor="middle" class="wheel-label" font-size="16">Actividades</text>
+                <text x="345" y="426" text-anchor="middle" class="wheel-label" font-size="14">(Tarea)</text>
+              </g>
+
+              <!-- Sector 5: Mini Evaluación (Rosa #F9A8D4) - Bottom to Bottom Left -->
+              <g class="wheel-slice" onclick="switchTab('evaluacion')">
+                <path d="M250,250 L44,369 A238,238 0 0,0 250,488 Z" fill="#F9A8D4" stroke="#0F2A56" stroke-width="4"/>
+                <text x="155" y="380" text-anchor="middle" font-size="34">✅</text>
+                <text x="155" y="408" text-anchor="middle" class="wheel-label" font-size="16">Mini</text>
+                <text x="155" y="426" text-anchor="middle" class="wheel-label" font-size="16">Evaluación</text>
+              </g>
+
+              <!-- Sector 6: Parte Práctica (Verde Lima #BEF264) - Bottom Left to Top Left -->
+              <g class="wheel-slice" onclick="switchTab('practica')">
+                <path d="M250,250 L44,131 A238,238 0 0,0 44,369 Z" fill="#BEF264" stroke="#0F2A56" stroke-width="4"/>
+                <text x="95" y="242" text-anchor="middle" font-size="36">🚀</text>
+                <text x="95" y="272" text-anchor="middle" class="wheel-label" font-size="16">Parte</text>
+                <text x="95" y="290" text-anchor="middle" class="wheel-label" font-size="16">Práctica</text>
+              </g>
+
+              <!-- Círculo Central -->
+              <circle cx="250" cy="250" r="98" fill="#0F2A56" stroke="#FFFFFF" stroke-width="7"/>
+              <circle cx="250" cy="250" r="88" fill="url(#centerGrad)"/>
+              <defs>
+                <linearGradient id="centerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="50%" stop-color="#6366F1"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </linearGradient>
+              </defs>
+              <text x="250" y="252" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="27" fill="#FFFFFF">Ciudadanía</text>
+              <text x="250" y="282" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="27" fill="#FFFFFF">Digital</text>
+              <text x="250" y="308" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#E0F2FE">¡Toca un sector!</text>
+            </svg>
+          </div>
+
+          <!-- Banner inferior estilo infografía -->
+          <div class="mt-4 bg-[#0F2A56] text-white px-6 py-2.5 rounded-full border-4 border-[#FFD93D] shadow-[4px_4px_0_#FF4E8E] font-display font-bold text-sm sm:text-base text-center">
+            ✨ ¡Explora, aprende y <span class="text-[#FFD93D]">participa</span> de forma segura! ✨
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Características y En Resumen -->
+        <div class="lg:col-span-3 space-y-5 order-3">
+          <!-- Características (Mike Ribble) -->
+          <div class="sticker-card bg-[#E0F2FE] p-5">
+            <div class="mb-2">
+              <span class="pill-title bg-[#0F2A56] text-sm">⚡ 3 Grandes Áreas</span>
+            </div>
+            <ul class="text-xs sm:text-sm font-bold text-[#0F2A56] space-y-2.5">
+              <li class="bg-white/80 p-2 rounded-xl border-2 border-[#0F2A56]/20">🤝 <strong>Respeto:</strong> Acceso, netiqueta y ley digital.</li>
+              <li class="bg-white/80 p-2 rounded-xl border-2 border-[#0F2A56]/20">🎓 <strong>Educación:</strong> Comunicación, alfabetización y comercio.</li>
+              <li class="bg-white/80 p-2 rounded-xl border-2 border-[#0F2A56]/20">🛡️ <strong>Protección:</strong> Derechos, salud y seguridad.</li>
+            </ul>
+          </div>
+
+          <!-- En Resumen -->
+          <div class="sticker-card bg-[#FCE7F3] p-5">
+            <div class="mb-2">
+              <span class="pill-title bg-[#FF4E8E] text-sm">💬 En resumen...</span>
+            </div>
+            <p class="text-sm font-bold text-[#0F2A56] leading-snug">
+              La ciudadanía digital nos da poder para aprender, opinar y hacer trámites en línea, pero siempre con <strong>responsabilidad, respeto y pensamiento crítico</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2. GUÍA DE ESTUDIO (TEORÍA ILUSTRADA EN SUB-PÍLDORAS) -->
+    <!-- ===================================================== -->
+    <section id="tab-guia" class="tab-section hidden fade-pop space-y-6">
+      <div class="text-center">
+        <span class="pill-title bg-[#9B5DE5] text-lg sm:text-xl">📚 Guía de Estudio Ilustrada</span>
+        <p class="text-sm font-bold text-slate-600 mt-2">Elige una sub-píldora para explorar cada tema de Ciudadanía Digital</p>
+      </div>
+
+      <!-- Sub-píldoras de teoría -->
+      <div class="flex flex-wrap justify-center gap-2">
+        <button onclick="switchSub('211')" data-sub="211" class="sub-pill pop-btn px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-[#38BDF8] text-[#0F2A56]">2.1.1 Acceso y Mike Ribble</button>
+        <button onclick="switchSub('212')" data-sub="212" class="sub-pill pop-btn px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">2.1.2 Comercio y LODC</button>
+        <button onclick="switchSub('213')" data-sub="213" class="sub-pill pop-btn px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">2.1.3 Salud Digital</button>
+        <button onclick="switchSub('22')" data-sub="22" class="sub-pill pop-btn px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">2.2 Derechos y Constitución</button>
+        <button onclick="switchSub('23')" data-sub="23" class="sub-pill pop-btn px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">2.3 Gobierno Electrónico</button>
+        <button onclick="switchSub('ejemplos')" data-sub="ejemplos" class="sub-pill pop-btn px-4 py-2 rounded-full text-xs sm:text-sm font-display font-bold bg-white text-[#0F2A56]">🧩 Ejemplos Resueltos</button>
+      </div>
+
+      <!-- Sub 2.1.1 -->
+      <div id="sub-211" class="sub-content space-y-5">
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="sticker-card bg-[#E0F2FE] p-5">
+            <h3 class="text-lg font-bold text-[#0F2A56] mb-2">🤝 Área 1: Respeto</h3>
+            <ul class="space-y-2 text-sm font-semibold">
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Acceso digital:</strong> Quién puede y quién no puede conectarse.</li>
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Etiqueta (Netiqueta):</strong> Normas de respeto en línea.</li>
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Ley digital:</strong> Responsabilidad legal en la web.</li>
+            </ul>
+          </div>
+          <div class="sticker-card bg-[#F3E8FF] p-5">
+            <h3 class="text-lg font-bold text-[#0F2A56] mb-2">🎓 Área 2: Educación</h3>
+            <ul class="space-y-2 text-sm font-semibold">
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Comunicación:</strong> Medios e intercambio electrónico.</li>
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Alfabetización:</strong> Uso crítico de la tecnología.</li>
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Comercio:</strong> Compras y ventas en línea.</li>
+            </ul>
+          </div>
+          <div class="sticker-card bg-[#DCFCE7] p-5">
+            <h3 class="text-lg font-bold text-[#0F2A56] mb-2">🛡️ Área 3: Protección</h3>
+            <ul class="space-y-2 text-sm font-semibold">
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Derechos y deberes:</strong> Libertades digitales.</li>
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Salud digital:</strong> Bienestar físico y mental.</li>
+              <li class="bg-white p-2.5 rounded-xl border-2 border-[#0F2A56]/15"><strong>Seguridad:</strong> Protección contra fraudes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="sticker-card bg-[#FEF3C7] p-5">
+            <h4 class="font-bold text-lg mb-2">📊 Brecha Digital en Ecuador (INEC)</h4>
+            <p class="text-sm font-semibold leading-relaxed">Existe una diferencia significativa entre el acceso a Internet en <strong>zonas urbanas</strong> (mayor porcentaje) y <strong>zonas rurales</strong> (muchas comunidades aún sin conectividad), limitando la ciudadanía digital de millones de ecuatorianos.</p>
+          </div>
+          <div class="sticker-card bg-white p-5">
+            <h4 class="font-bold text-lg mb-2">🧠 Alfabetización Digital</h4>
+            <ul class="text-sm font-semibold space-y-1 list-disc list-inside">
+              <li>Evaluar críticamente la información (verdadera o falsa).</li>
+              <li>Proteger nuestra privacidad y seguridad en línea.</li>
+              <li>Comprender cómo nos manipulan los algoritmos.</li>
+              <li>Reconocer y contrarrestar las <em>fake news</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 2.1.2 -->
+      <div id="sub-212" class="sub-content hidden space-y-5">
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="sticker-card bg-[#FCE7F3] p-5">
+            <h3 class="text-lg font-bold mb-3">⚖️ Derechos del Consumidor (LODC)</h3>
+            <ul class="space-y-2 text-sm font-semibold">
+              <li class="bg-white p-2.5 rounded-xl">✅ Información clara, veraz y completa del producto.</li>
+              <li class="bg-white p-2.5 rounded-xl">✅ Entrega exacta en las condiciones pactadas.</li>
+              <li class="bg-white p-2.5 rounded-xl">✅ Reclamos, devoluciones o reparaciones si es defectuoso.</li>
+              <li class="bg-white p-2.5 rounded-xl">✅ Protección contra prácticas engañosas o abusivas.</li>
+            </ul>
+          </div>
+          <div class="sticker-card bg-[#DCFCE7] p-5">
+            <h3 class="text-lg font-bold mb-3">🔒 Consejos de Compra Segura</h3>
+            <ul class="space-y-1.5 text-sm font-semibold list-disc list-inside">
+              <li>Verifica <strong>HTTPS</strong> y el candado en la barra.</li>
+              <li>Compra en tiendas con reseñas verificadas.</li>
+              <li>No guardes datos de tarjeta en sitios desconocidos.</li>
+              <li>Evita transferencias directas a desconocidos.</li>
+              <li>Guarda siempre tu comprobante o número de pedido.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sticker-card bg-[#FFE4E6] p-5">
+          <h4 class="font-bold text-lg text-[#9F1239] mb-1">🚨 ¡Advertencia: Estafas Frecuentes!</h4>
+          <p class="text-sm font-bold text-[#881337]">Cuidado con sitios falsos que imitan a Amazon o MercadoLibre con precios muy bajos, o anuncios de "trabajo desde casa" que te piden pagar antes. <strong>Regla de oro: si es demasiado bueno para ser verdad, probablemente es una estafa.</strong></p>
+        </div>
+      </div>
+
+      <!-- Sub 2.1.3 -->
+      <div id="sub-213" class="sub-content hidden space-y-5">
+        <div class="sticker-card bg-white p-4 sm:p-6 overflow-x-auto">
+          <h3 class="text-lg font-bold mb-3">🦴 Problemas Físicos y Prevención</h3>
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="bg-[#0F2A56] text-white font-display">
+              <tr><th class="p-3 rounded-tl-xl">Problema</th><th class="p-3">Causa</th><th class="p-3 rounded-tr-xl">Prevención</th></tr>
+            </thead>
+            <tbody class="font-semibold divide-y-2 divide-slate-200">
+              <tr class="bg-[#E0F2FE]/50"><td class="p-3 font-bold">Fatiga visual digital</td><td class="p-3">Exposición prolongada a pantallas.</td><td class="p-3 text-teal-800"><strong>Regla 20-20-20:</strong> cada 20 min, mira a 20 pies por 20 seg.</td></tr>
+              <tr><td class="p-3 font-bold">Dolor cervical (Text neck)</td><td class="p-3">Postura encorvada al mirar el celular.</td><td class="p-3">Dispositivo a la altura de los ojos y pausas activas.</td></tr>
+              <tr class="bg-[#F3E8FF]/50"><td class="p-3 font-bold">Túnel carpiano</td><td class="p-3">Uso repetitivo de teclado/mouse sin postura.</td><td class="p-3">Posición correcta de muñecas y descansos.</td></tr>
+              <tr><td class="p-3 font-bold">Trastornos del sueño</td><td class="p-3">Luz azul afecta la melatonina.</td><td class="p-3">Sin pantallas 1 hora antes de dormir + modo nocturno.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="sticker-card bg-[#FEF3C7] p-4"><h4 class="font-bold">😰 FOMO</h4><p class="text-xs font-bold mt-1">Miedo a perderse algo; genera ansiedad al desconectarse.</p></div>
+          <div class="sticker-card bg-[#FCE7F3] p-4"><h4 class="font-bold">📱 Nomofobia</h4><p class="text-xs font-bold mt-1">Ansiedad intensa al no tener el teléfono o quedarse sin batería.</p></div>
+          <div class="sticker-card bg-[#E0F2FE] p-4"><h4 class="font-bold">🪞 Comparación social</h4><p class="text-xs font-bold mt-1">Sentirse inferior ante las vidas "perfectas" en redes.</p></div>
+          <div class="sticker-card bg-[#DCFCE7] p-4"><h4 class="font-bold">🎯 Concentración</h4><p class="text-xs font-bold mt-1">Dificultad de atención por notificaciones y scroll infinito.</p></div>
+        </div>
+      </div>
+
+      <!-- Sub 2.2 -->
+      <div id="sub-22" class="sub-content hidden space-y-5">
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="sticker-card bg-[#DCFCE7] p-5">
+            <h3 class="text-lg font-bold mb-2">✅ Libertad de Expresión (Art. 66.6)</h3>
+            <ul class="text-sm font-semibold space-y-1.5 list-disc list-inside">
+              <li>Opinar sobre políticas públicas o decisiones del gobierno.</li>
+              <li>Criticar a una figura pública por sus acciones en el cargo.</li>
+              <li>Difundir información de interés público verificada.</li>
+              <li>Arte, sátira y humor con crítica social.</li>
+            </ul>
+          </div>
+          <div class="sticker-card bg-[#FFE4E6] p-5">
+            <h3 class="text-lg font-bold mb-2">❌ Discurso de Odio (No protegido)</h3>
+            <ul class="text-sm font-semibold space-y-1.5 list-disc list-inside">
+              <li>Incitar a violencia o discriminación (raza, género, religión).</li>
+              <li>Insultos y ataques personales para humillar o dañar.</li>
+              <li>Difundir información falsa (<strong>calumnia</strong>).</li>
+              <li>El <strong>COIP</strong> sanciona calumnia, injuria y discriminación.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="sticker-card bg-[#F3E8FF] p-5">
+            <h4 class="font-bold text-lg mb-2">🔐 Privacidad y Datos (Art. 66.19)</h4>
+            <p class="text-sm font-semibold mb-2"><strong>Autodeterminación informativa:</strong> Tú decides cómo se usan tus datos. Tienes derecho a saber qué recopilan, corregir datos erróneos y pedir su eliminación (<strong>derecho al olvido</strong>).</p>
+          </div>
+          <div class="sticker-card bg-[#E0F2FE] p-5">
+            <h4 class="font-bold text-lg mb-2">📡 Acceso Universal a TIC (Art. 16 y 261)</h4>
+            <p class="text-sm font-semibold">El Estado impulsa: <strong>Fibra Óptica Nacional</strong>, <strong>Programa Conectividad</strong> en colegios, <strong>Infocentros Comunitarios</strong> y portales como <strong>gobierno.ec</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub 2.3 -->
+      <div id="sub-23" class="sub-content hidden space-y-5">
+        <div class="sticker-card bg-white p-5 overflow-x-auto">
+          <h3 class="text-lg font-bold mb-3">🏛️ Portales Oficiales del Gobierno Electrónico</h3>
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[#14B8A6] text-white font-display"><tr><th class="p-2.5">Institución</th><th class="p-2.5">Trámite en línea</th><th class="p-2.5">URL Oficial</th></tr></thead>
+            <tbody class="font-semibold divide-y">
+              <tr><td class="p-2.5 font-bold">SRI</td><td class="p-2.5">Impuestos, consulta de RUC</td><td class="p-2.5 font-mono text-indigo-700">sri.gob.ec</td></tr>
+              <tr class="bg-slate-50"><td class="p-2.5 font-bold">Registro Civil</td><td class="p-2.5">Cita cédula, partida de nacimiento</td><td class="p-2.5 font-mono text-indigo-700">registrocivil.gob.ec</td></tr>
+              <tr><td class="p-2.5 font-bold">IESS</td><td class="p-2.5">Aportes, historial laboral</td><td class="p-2.5 font-mono text-indigo-700">iess.gob.ec</td></tr>
+              <tr class="bg-slate-50"><td class="p-2.5 font-bold">Min. Educación</td><td class="p-2.5">Matrícula en línea, notas</td><td class="p-2.5 font-mono text-indigo-700">educacion.gob.ec</td></tr>
+              <tr><td class="p-2.5 font-bold">ANT</td><td class="p-2.5">Infracciones, cita licencia</td><td class="p-2.5 font-mono text-indigo-700">ant.gob.ec</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="sticker-card bg-[#FEF3C7] p-5">
+            <h4 class="font-bold text-lg mb-1">✍️ Firma Electrónica</h4>
+            <p class="text-sm font-semibold">Mismo valor legal que la firma manuscrita (Ley de Comercio Electrónico). Se obtiene en el <strong>Banco Central del Ecuador</strong> o <strong>Security Data</strong>.</p>
+          </div>
+          <div class="sticker-card bg-[#DCFCE7] p-5">
+            <h4 class="font-bold text-lg mb-1">📢 Veeduría y Activismo Responsable</h4>
+            <p class="text-sm font-semibold">Verifica fuentes, no incites al odio, usa <strong>contratacion.gob.ec</strong> / <strong>datos.gob.ec</strong> y cuida tu privacidad para evitar el <strong>doxxing</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub Ejemplos Resueltos -->
+      <div id="sub-ejemplos" class="sub-content hidden space-y-4">
+        <details class="sticker-card bg-[#E0F2FE] p-4" onclick="playPop()">
+          <summary class="font-display font-bold text-lg cursor-pointer">Ejemplo 1: ¿Libertad de expresión o discurso de odio?</summary>
+          <p class="text-sm font-semibold mt-2 border-t-2 border-[#0F2A56]/15 pt-2">Criticar al alcalde citando el portal de transparencia es <strong>libertad de expresión protegida</strong>. Decir "toda la gente del sur es corrupta y no merece votar" es <strong>discurso de odio</strong> sancionable por el COIP.</p>
+        </details>
+        <details class="sticker-card bg-[#FEF3C7] p-4" onclick="playPop()">
+          <summary class="font-display font-bold text-lg cursor-pointer">Ejemplo 2: Registro Civil falso ($5)</summary>
+          <p class="text-sm font-semibold mt-2 border-t-2 border-[#0F2A56]/15 pt-2">Eduardo ve <code>registros-civiles-ec.info</code> cobrando $5. Como no termina en <strong>.gob.ec</strong>, es alerta de estafa. Debe entrar directo a <code>registrocivil.gob.ec</code>.</p>
+        </details>
+        <details class="sticker-card bg-[#DCFCE7] p-4" onclick="playPop()">
+          <summary class="font-display font-bold text-lg cursor-pointer">Ejemplo 3: Sofía y la veeduría de la calle</summary>
+          <p class="text-sm font-semibold mt-2 border-t-2 border-[#0F2A56]/15 pt-2">Sofía recopila fotos, descarga contratos de <code>contratacion.gob.ec</code>, denuncia en Contraloría y publica con evidencia y sin insultos para evitar demandas por calumnia.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3. CONTENIDO PARA CUADERNO                            -->
+    <!-- ===================================================== -->
+    <section id="tab-cuaderno" class="tab-section hidden fade-pop space-y-6">
+      <div class="sticker-card bg-[#FFFBEB] p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="pill-title bg-[#38BDF8] !text-[#0F2A56] text-lg">📓 Contenido para Cuaderno</span>
+            <p class="text-sm font-bold text-slate-600 mt-1">Resumen estructurado y listo para copiar a mano</p>
+          </div>
+          <button onclick="copyNotebook()" class="pop-btn bg-[#84CC16] text-[#0F2A56] font-display font-bold px-5 py-2.5 rounded-full text-sm flex items-center gap-2">
+            <span>📋</span> Copiar para mi cuaderno
+          </button>
+        </div>
+
+        <div id="notebook-content" class="bg-white border-3 border-dashed border-[#FF8C24] rounded-2xl p-5 sm:p-6 text-sm font-semibold space-y-4 leading-relaxed">
+          <h3 class="font-display font-bold text-lg text-[#0F2A56] underline">CIUDADANÍA DIGITAL Y DERECHOS CIUDADANOS</h3>
+          <p><strong>1. Concepto:</strong> Ejercicio responsable de derechos, deberes y respeto a través de las TIC.</p>
+          <p><strong>2. Mike Ribble (3 Áreas / 9 Elementos):</strong><br>
+            • Respeto: Acceso, Etiqueta (netiqueta), Ley digital.<br>
+            • Educación: Comunicación, Alfabetización, Comercio digital.<br>
+            • Protección: Derechos/responsabilidades, Salud/bienestar, Seguridad digital.
+          </p>
+          <p><strong>3. Constitución del Ecuador:</strong><br>
+            • Art. 16: Acceso universal a las TIC.<br>
+            • Art. 66.6: Libertad de expresión (límite: no incitar odio ni calumniar).<br>
+            • Art. 66.19: Protección de datos y autodeterminación informativa.<br>
+            • Art. 261: Competencia estatal sobre telecomunicaciones.
+          </p>
+          <p><strong>4. Gobierno Electrónico (.gob.ec + HTTPS):</strong> SRI, Registro Civil, IESS, Ministerio de Educación y ANT. La firma electrónica tiene igual valor legal que la manuscrita.</p>
+          <p><strong>5. Salud Digital:</strong> Regla 20-20-20 (cada 20 min, mirar a 20 pies por 20 seg). Evitar FOMO, nomofobia, text neck y pantallas 1h antes de dormir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4. DATOS CURIOSOS (FLIP CARDS 3D)                     -->
+    <!-- ===================================================== -->
+    <section id="tab-curiosos" class="tab-section hidden fade-pop space-y-6">
+      <div class="text-center">
+        <span class="pill-title bg-[#FF8C24] text-lg sm:text-xl">💡 Datos Curiosos Digitales</span>
+        <p class="text-sm font-bold text-slate-600 mt-2">¡Toca cada tarjeta para girarla en 3D!</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-[#5EEAD4]"><span class="text-5xl mb-2">👀</span><h3 class="text-xl font-bold">Regla 20-20-20</h3><p class="text-xs font-extrabold mt-2">¡Tócame!</p></div>
+            <div class="flip-card-back bg-white"><h4 class="font-bold text-teal-700 mb-1">Descanso Visual</h4><p class="text-sm font-semibold">Cada 20 min de pantalla, mira a 20 pies (6 m) por 20 segundos para prevenir la fatiga visual.</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-[#C084FC]"><span class="text-5xl mb-2">😰</span><h3 class="text-xl font-bold">Origen de FOMO</h3><p class="text-xs font-extrabold mt-2">¡Tócame!</p></div>
+            <div class="flip-card-back bg-white"><h4 class="font-bold text-purple-700 mb-1">Fear Of Missing Out</h4><p class="text-sm font-semibold">Ansiedad por sentir que te pierdes algo importante si no revisas tus redes sociales.</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-[#F9A8D4]"><span class="text-5xl mb-2">🔋</span><h3 class="text-xl font-bold">¿Qué es Nomofobia?</h3><p class="text-xs font-extrabold mt-2">¡Tócame!</p></div>
+            <div class="flip-card-back bg-white"><h4 class="font-bold text-pink-700 mb-1">No-Mobile-Phone Phobia</h4><p class="text-sm font-semibold">Ansiedad intensa al no tener el teléfono cerca o quedarse sin batería.</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-[#FFD93D]"><span class="text-5xl mb-2">✍️</span><h3 class="text-xl font-bold">Firma Electrónica</h3><p class="text-xs font-extrabold mt-2">¡Tócame!</p></div>
+            <div class="flip-card-back bg-white"><h4 class="font-bold text-amber-700 mb-1">Valor Legal en Ecuador</h4><p class="text-sm font-semibold">Tiene exactamente el mismo valor jurídico que tu firma manuscrita con esfero.</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-[#7DD3FC]"><span class="text-5xl mb-2">🕵️</span><h3 class="text-xl font-bold">Píxeles de Seguimiento</h3><p class="text-xs font-extrabold mt-2">¡Tócame!</p></div>
+            <div class="flip-card-back bg-white"><h4 class="font-bold text-sky-700 mb-1">Anuncios "mágicos"</h4><p class="text-sm font-semibold">Las redes rastrean tu navegación mediante píxeles invisibles para mostrarte publicidad personalizada.</p></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-[#BEF264]"><span class="text-5xl mb-2">🚨</span><h3 class="text-xl font-bold">¿Qué es Doxxing?</h3><p class="text-xs font-extrabold mt-2">¡Tócame!</p></div>
+            <div class="flip-card-back bg-white"><h4 class="font-bold text-lime-700 mb-1">Peligro en Activismo</h4><p class="text-sm font-semibold">Es la publicación malintencionada de datos personales privados (dirección, teléfono) para intimidar.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 5. ACTIVIDADES DEL LIBRO (TAREA CALIFICABLE)          -->
+    <!-- ===================================================== -->
+    <section id="tab-actividades" class="tab-section hidden fade-pop space-y-6">
+      <div class="sticker-card bg-white p-6 sm:p-8">
+        <div class="mb-5">
+          <span class="pill-title bg-[#14B8A6] text-lg">📝 Actividades del Libro (Tarea Calificable)</span>
+          <p class="text-sm font-bold text-slate-600 mt-1">Completa tus datos y las 5 actividades para generar tu certificado sobre 10.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 bg-[#E0F2FE] p-4 rounded-2xl border-2 border-[#0F2A56] mb-6">
+          <input id="hw-name" type="text" placeholder="Nombre del estudiante (Ej. Ana Torres)" class="px-4 py-2.5 rounded-xl border-2 border-[#0F2A56] font-bold text-sm">
+          <input id="hw-course" type="text" placeholder="Curso / Paralelo (Ej. 2do BGU 'A')" class="px-4 py-2.5 rounded-xl border-2 border-[#0F2A56] font-bold text-sm">
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-[#FFFBEB] border-2 border-[#0F2A56]">
+            <h3 class="font-bold mb-2">Actividad 1: Test de Ciudadanía Digital (2 pts)</h3>
+            <label class="block text-sm font-bold mb-2">Horas al día usando el celular: <span id="hw-hours-val" class="text-[#FF4E8E]">4</span> h</label>
+            <input type="range" min="1" max="12" value="4" oninput="document.getElementById('hw-hours-val').textContent=this.value" class="w-full accent-[#FF4E8E] mb-2">
+            <div class="grid sm:grid-cols-2 gap-1.5 text-sm font-semibold">
+              <label><input type="checkbox" class="act1-cb accent-[#0F2A56]"> ¿Ansiedad sin batería?</label>
+              <label><input type="checkbox" class="act1-cb accent-[#0F2A56]"> ¿Verificas antes de compartir?</label>
+              <label><input type="checkbox" class="act1-cb accent-[#0F2A56]"> ¿Sabes reportar contenido?</label>
+              <label><input type="checkbox" class="act1-cb accent-[#0F2A56]"> ¿Conoces tus derechos digitales?</label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#F3E8FF] border-2 border-[#0F2A56]">
+            <h3 class="font-bold mb-2">Actividad 2: Mapa de Derechos Digitales (2 pts)</h3>
+            <div class="grid md:grid-cols-3 gap-2">
+              <textarea id="act2-a" rows="2" placeholder="Art. 16 (Acceso TIC): ejemplo..." class="p-2 rounded-xl border-2 border-[#0F2A56] text-xs font-semibold"></textarea>
+              <textarea id="act2-b" rows="2" placeholder="Art. 66.6 (Expresión): ejemplo..." class="p-2 rounded-xl border-2 border-[#0F2A56] text-xs font-semibold"></textarea>
+              <textarea id="act2-c" rows="2" placeholder="Art. 66.19 (Privacidad): ejemplo..." class="p-2 rounded-xl border-2 border-[#0F2A56] text-xs font-semibold"></textarea>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#E0F2FE] border-2 border-[#0F2A56]">
+            <h3 class="font-bold mb-2">Actividad 3: Simula un Trámite en Línea (2 pts)</h3>
+            <div class="flex flex-wrap gap-2 mb-2">
+              <select id="act3-p" class="p-2 rounded-xl border-2 border-[#0F2A56] text-sm font-bold bg-white">
+                <option value="">Elige portal...</option>
+                <option>SRI (sri.gob.ec)</option>
+                <option>Registro Civil (registrocivil.gob.ec)</option>
+              </select>
+              <select class="p-2 rounded-xl border-2 border-[#0F2A56] text-sm font-bold bg-white">
+                <option>Facilidad: Alta</option><option>Facilidad: Media</option><option>Facilidad: Baja</option>
+              </select>
+            </div>
+            <textarea id="act3-t" rows="2" placeholder="Anota 2 trámites y sus requisitos digitales..." class="w-full p-2 rounded-xl border-2 border-[#0F2A56] text-xs font-semibold"></textarea>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#FCE7F3] border-2 border-[#0F2A56]">
+            <h3 class="font-bold mb-2">Actividad 4: Análisis de Fake News (2 pts)</h3>
+            <div class="grid sm:grid-cols-2 gap-1.5 text-sm font-semibold">
+              <label><input type="checkbox" class="act4-cb accent-[#FF4E8E]"> ¿Quién la publicó?</label>
+              <label><input type="checkbox" class="act4-cb accent-[#FF4E8E]"> ¿Cuándo se publicó?</label>
+              <label><input type="checkbox" class="act4-cb accent-[#FF4E8E]"> ¿Tiene fuentes citadas?</label>
+              <label><input type="checkbox" class="act4-cb accent-[#FF4E8E]"> ¿Otra fuente confiable lo confirma?</label>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#DCFCE7] border-2 border-[#0F2A56]">
+            <h3 class="font-bold mb-2">Actividad 5: Ergonomía Digital - Compromiso 1 Semana (2 pts)</h3>
+            <div class="grid sm:grid-cols-2 gap-1.5 text-sm font-semibold">
+              <label><input type="checkbox" class="act5-cb accent-[#84CC16]"> Aplicar regla 20-20-20</label>
+              <label><input type="checkbox" class="act5-cb accent-[#84CC16]"> Activar modo nocturno</label>
+              <label><input type="checkbox" class="act5-cb accent-[#84CC16]"> Zona sin celular en comidas</label>
+              <label><input type="checkbox" class="act5-cb accent-[#84CC16]"> Postura cervical correcta</label>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="gradeHomework()" class="pop-btn mt-6 bg-[#84CC16] text-[#0F2A56] font-display font-bold px-8 py-3.5 rounded-full text-base">
+          🎉 Calificar Tarea
+        </button>
+
+        <div id="hw-cert" class="hidden mt-6 sticker-card bg-[#FFFBEB] p-6 text-center border-4 border-[#FFD93D]">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#FF8C24]">🏅 Diploma de Entrega</p>
+          <h4 id="hw-cert-name" class="text-2xl font-display font-bold mt-1"></h4>
+          <p class="text-5xl font-display font-bold text-[#14B8A6] my-2"><span id="hw-cert-score">0</span>/10</p>
+          <p class="text-sm font-bold text-slate-700">¡Calificación guardada en tu navegador!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 6. MINI EVALUACIÓN (UNIDAD 2)                         -->
+    <!-- ===================================================== -->
+    <section id="tab-evaluacion" class="tab-section hidden fade-pop space-y-6">
+      <div class="sticker-card bg-white p-6 sm:p-8">
+        <span class="pill-title bg-[#FF4E8E] text-lg mb-4">✅ Mini Evaluación - Ciudadanía Digital</span>
+        <div id="quiz-mc" class="space-y-4 my-5"></div>
+        <div id="quiz-tf" class="space-y-4 my-5"></div>
+
+        <div class="space-y-3 my-5">
+          <h3 class="font-display font-bold text-lg">Preguntas de Desarrollo</h3>
+          <div class="p-4 rounded-2xl bg-[#F0F7FF] border-2 border-[#0F2A56]">
+            <p class="font-bold text-sm mb-2">1. Explica qué es ciudadanía digital y 3 dimensiones con ejemplos.</p>
+            <details class="text-xs font-bold text-[#14B8A6]"><summary class="cursor-pointer">Ver respuesta guía</summary><p class="mt-1 text-slate-700">Ejercer derechos y deberes con TIC. Ej: Respeto (netiqueta), Educación (detectar fake news), Protección (seguridad y ergonomía).</p></details>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#F0F7FF] border-2 border-[#0F2A56]">
+            <p class="font-bold text-sm mb-2">2. Consejos para denunciar falta de internet en el colegio de forma responsable.</p>
+            <details class="text-xs font-bold text-[#14B8A6]"><summary class="cursor-pointer">Ver respuesta guía</summary><p class="mt-1 text-slate-700">Usar evidencia verificable, evitar insultos/calumnias, acudir a canales formales y proteger tus datos personales (evitar doxxing).</p></details>
+          </div>
+        </div>
+
+        <button onclick="gradeQuiz()" class="pop-btn bg-[#9B5DE5] text-white font-display font-bold px-8 py-3.5 rounded-full text-base">
+          🏆 Calificar Evaluación
+        </button>
+
+        <div id="quiz-result" class="hidden mt-6 p-6 rounded-2xl border-3 border-[#0F2A56] text-center">
+          <p class="text-5xl font-display font-bold"><span id="quiz-score">0</span> / 8</p>
+          <p id="quiz-feedback" class="text-sm font-extrabold mt-2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 7. PARTE PRÁCTICA Y RETO MINI-PROYECTO                -->
+    <!-- ===================================================== -->
+    <section id="tab-practica" class="tab-section hidden fade-pop space-y-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="sticker-card bg-[#E0F2FE] p-6">
+          <span class="pill-title bg-[#0F2A56] text-xs mb-2">2 semanas</span>
+          <h3 class="text-xl font-bold mb-3">🕵️ Práctica 1: Veeduría Ciudadana</h3>
+          <div class="space-y-2 text-sm font-bold">
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#0F2A56]"> 1. Elige un tema de interés comunitario.</label>
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#0F2A56]"> 2. Busca datos en contratacion.gob.ec.</label>
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#0F2A56]"> 3. Crea un informe con gráficos reales.</label>
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#0F2A56]"> 4. Diseña difusión responsable y presenta.</label>
+          </div>
+        </div>
+        <div class="sticker-card bg-[#DCFCE7] p-6">
+          <span class="pill-title bg-[#14B8A6] text-xs mb-2">1 semana • Grupos de 3</span>
+          <h3 class="text-xl font-bold mb-3">💚 Práctica 2: Campaña Bienestar Digital</h3>
+          <div class="space-y-2 text-sm font-bold">
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#14B8A6]"> 1. Elige ergonomía, descanso o FOMO.</label>
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#14B8A6]"> 2. Sustenta con fuentes confiables (OMS).</label>
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#14B8A6]"> 3. Crea 3 piezas gráficas + 1 video corto.</label>
+            <label class="flex gap-2"><input type="checkbox" onchange="playPop()" class="accent-[#14B8A6]"> 4. Difunde y mide el impacto.</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="sticker-card bg-[#FFFBEB] p-6 sm:p-8">
+        <span class="pill-title bg-[#FF8C24] text-sm mb-2">🚀 Reto Mini-Proyecto (Adultos mayores)</span>
+        <h3 class="text-2xl font-bold mb-2">Guía de Derechos Digitales para tu barrio</h3>
+        <p class="text-sm font-bold text-slate-700 mb-4">Calculadora de Rúbrica Interactiva en vivo:</p>
+
+        <div class="space-y-3 text-sm font-bold">
+          <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border-2 border-[#0F2A56]"><span>Precisión legal (30%)</span><input type="range" min="1" max="10" value="10" data-w="0.30" class="rub-s w-40 accent-[#9B5DE5]" oninput="calcRubric()"></div>
+          <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border-2 border-[#0F2A56]"><span>Claridad del lenguaje (25%)</span><input type="range" min="1" max="10" value="10" data-w="0.25" class="rub-s w-40 accent-[#38BDF8]" oninput="calcRubric()"></div>
+          <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border-2 border-[#0F2A56]"><span>Diseño visual (20%)</span><input type="range" min="1" max="10" value="10" data-w="0.20" class="rub-s w-40 accent-[#FF4E8E]" oninput="calcRubric()"></div>
+          <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border-2 border-[#0F2A56]"><span>Presentación oral (15%)</span><input type="range" min="1" max="10" value="10" data-w="0.15" class="rub-s w-40 accent-[#FF8C24]" oninput="calcRubric()"></div>
+          <div class="flex flex-wrap justify-between items-center bg-white p-3 rounded-xl border-2 border-[#0F2A56]"><span>Trabajo en equipo (10%)</span><input type="range" min="1" max="10" value="10" data-w="0.10" class="rub-s w-40 accent-[#84CC16]" oninput="calcRubric()"></div>
+        </div>
+
+        <div class="mt-5 flex flex-wrap justify-between items-center gap-4 bg-[#0F2A56] text-white p-4 rounded-2xl border-4 border-[#FFD93D]">
+          <p class="font-display font-bold text-lg">Nota final estimada: <span id="rub-total" class="text-3xl text-[#FFD93D]">10.0</span> / 10</p>
+          <button onclick="celebrate('¡Reto Mini-Proyecto finalizado con éxito!')" class="pop-btn bg-[#FFD93D] text-[#0F2A56] font-display font-bold px-5 py-2.5 rounded-full text-sm">🎊 ¡Celebrar Reto!</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // --------- ESTADO Y SONIDO (Web Audio API) ---------
+    let soundOn = true;
+    let audioCtx = null;
+    const visited = new Set(['inicio']);
+
+    function ctxAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-icon').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundOn ? 'Sonido ON' : 'Sonido OFF';
+      showToast(soundOn ? 'Sonido activado' : 'Sonido silenciado', soundOn ? '🔊' : '🔇');
+    }
+
+    function playPop() {
+      if (!soundOn) return;
+      try {
+        const c = ctxAudio(), o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(520, c.currentTime);
+        o.frequency.exponentialRampToValueAtTime(240, c.currentTime + 0.08);
+        g.gain.setValueAtTime(0.12, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.08);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.08);
+      } catch (e) {}
+    }
+
+    function playSuccess() {
+      if (!soundOn) return;
+      try {
+        const c = ctxAudio();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, c.currentTime + i * 0.07);
+          g.gain.setValueAtTime(0.12, c.currentTime + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + i * 0.07 + 0.25);
+          o.connect(g); g.connect(c.destination);
+          o.start(c.currentTime + i * 0.07); o.stop(c.currentTime + i * 0.07 + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    function playError() {
+      if (!soundOn) return;
+      try {
+        const c = ctxAudio(), o = c.createOscillator(), g = c.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(210, c.currentTime);
+        o.frequency.linearRampToValueAtTime(140, c.currentTime + 0.22);
+        g.gain.setValueAtTime(0.08, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.22);
+        o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + 0.22);
+      } catch (e) {}
+    }
+
+    function playApplause() {
+      if (!soundOn) return;
+      try {
+        const c = ctxAudio();
+        const buf = c.createBuffer(1, c.sampleRate * 0.06, c.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        for (let i = 0; i < 20; i++) {
+          const n = c.createBufferSource(); n.buffer = buf;
+          const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 1400;
+          const g = c.createGain(); const t = c.currentTime + Math.random() * 1.1;
+          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+          n.connect(f); f.connect(g); g.connect(c.destination); n.start(t);
+        }
+        playSuccess();
+      } catch (e) {}
+    }
+
+    // --------- CONFETI ---------
+    const cv = document.getElementById('confetti-canvas'), ctx = cv.getContext('2d');
+    let parts = [], anim = false;
+    function resizeCv() { cv.width = innerWidth; cv.height = innerHeight; }
+    addEventListener('resize', resizeCv); resizeCv();
+
+    function launchConfetti() {
+      const cols = ['#FFD93D','#FF8C24','#FF4E8E','#9B5DE5','#38BDF8','#84CC16','#14B8A6'];
+      for (let i = 0; i < 140; i++) {
+        parts.push({
+          x: Math.random() * cv.width, y: -15 - Math.random() * 120,
+          w: Math.random() * 11 + 5, h: Math.random() * 7 + 4,
+          c: cols[Math.floor(Math.random() * cols.length)],
+          vx: (Math.random() - 0.5) * 7, vy: Math.random() * 4.5 + 3,
+          r: Math.random() * 360, rs: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!anim) drawConfetti();
+    }
+    function drawConfetti() {
+      anim = true; ctx.clearRect(0, 0, cv.width, cv.height);
+      parts.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy; p.r += p.rs;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+        if (p.y > cv.height + 20) parts.splice(i, 1);
+      });
+      if (parts.length) requestAnimationFrame(drawConfetti);
+      else { anim = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+    }
+
+    function celebrate(msg) {
+      playApplause(); launchConfetti(); showToast(msg, '🎉');
+    }
+
+    // --------- TOAST ---------
+    function showToast(msg, icon = '🎉') {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      t.classList.remove('translate-y-28', 'opacity-0');
+      setTimeout(() => t.classList.add('translate-y-28', 'opacity-0'), 3000);
+    }
+
+    // --------- NAVEGACIÓN ---------
+    function switchTab(id) {
+      playPop();
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-pill').forEach(b => {
+        b.style.backgroundColor = b.dataset.tab === id ? '#FFD93D' : '#FFFFFF';
+      });
+      visited.add(id);
+      const pct = Math.round((visited.size / 7) * 100);
+      document.getElementById('progress-bar').style.width = pct + '%';
+      document.getElementById('progress-text').textContent = pct + '%';
+      scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSub(sub) {
+      playPop();
+      document.querySelectorAll('.sub-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('sub-' + sub).classList.remove('hidden');
+      document.querySelectorAll('.sub-pill').forEach(b => {
+        b.style.backgroundColor = b.dataset.sub === sub ? '#38BDF8' : '#FFFFFF';
+      });
+    }
+
+    // --------- CUADERNO ---------
+    function copyNotebook() {
+      const ta = document.createElement('textarea');
+      ta.value = document.getElementById('notebook-content').innerText;
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      celebrate('¡Resumen copiado para tu cuaderno!');
+    }
+
+    // --------- FLIP CARDS ---------
+    function flipCard(el) { playPop(); el.classList.toggle('flipped'); }
+
+    // --------- ACTIVIDADES (TAREA) ---------
+    function gradeHomework() {
+      const name = document.getElementById('hw-name').value.trim() || 'Estudiante';
+      const course = document.getElementById('hw-course').value.trim() || 'Ciudadanía Digital';
+      let score = 2;
+      if (document.getElementById('act2-a').value.trim() || document.getElementById('act2-b').value.trim() || document.getElementById('act2-c').value.trim()) score += 2;
+      if (document.getElementById('act3-p').value && document.getElementById('act3-t').value.trim()) score += 2;
+      if (document.querySelectorAll('.act4-cb:checked').length >= 2) score += 2;
+      if (document.querySelectorAll('.act5-cb:checked').length >= 2) score += 2;
+      document.getElementById('hw-cert-name').textContent = `${name} (${course})`;
+      document.getElementById('hw-cert-score').textContent = score;
+      document.getElementById('hw-cert').classList.remove('hidden');
+      localStorage.setItem('u2_tarea', JSON.stringify({ name, course, score }));
+      celebrate(`¡Tarea calificada: ${score}/10!`);
+    }
+
+    // --------- EVALUACIÓN ---------
+    const mcQ = [
+      { q: "1. La 'brecha digital' se refiere a:", opts: ["Fallos técnicos", "Diferencia de acceso y uso tecnológico entre grupos sociales", "Velocidad Wi-Fi"], a: 1 },
+      { q: "2. ¿Qué es discurso de odio NO protegido?", opts: ["Criticar una ley", "Caricatura satírica", "Incitar violencia contra un grupo religioso"], a: 2 },
+      { q: "3. La firma electrónica en Ecuador tiene:", opts: ["Solo valor moral", "Igual valor legal que la firma manuscrita", "Solo uso en el SRI"], a: 1 },
+      { q: "4. El FOMO es:", opts: ["Miedo a ser hackeado", "Ansiedad por perderse eventos en redes", "Fatiga visual"], a: 1 },
+      { q: "5. Un portal gubernamental seguro en Ecuador tiene:", opts: ["Muchos seguidores", "URL .gob.ec y protocolo HTTPS", "Colores llamativos"], a: 1 }
+    ];
+    const tfQ = [
+      { q: "V/F 1. El Estado puede recopilar tus datos sin informarte.", a: false },
+      { q: "V/F 2. El activismo digital es más efectivo con evidencia verificable.", a: true },
+      { q: "V/F 3. El acceso a las TIC es un derecho constitucional en Ecuador.", a: true }
+    ];
+
+    function renderQuiz() {
+      document.getElementById('quiz-mc').innerHTML = mcQ.map((it, i) => `
+        <div class="p-4 rounded-2xl bg-[#FFFBEB] border-2 border-[#0F2A56]">
+          <p class="font-bold text-sm mb-2">${it.q}</p>
+          ${it.opts.map((o, j) => `<label class="flex items-center gap-2 text-sm font-semibold py-1 cursor-pointer"><input type="radio" name="mc${i}" value="${j}" onclick="${j===it.a?'playSuccess()':'playError()'}" class="accent-[#9B5DE5]"> ${o}</label>`).join('')}
+        </div>`).join('');
+      document.getElementById('quiz-tf').innerHTML = tfQ.map((it, i) => `
+        <div class="p-4 rounded-2xl bg-[#F3E8FF] border-2 border-[#0F2A56]">
+          <p class="font-bold text-sm mb-2">${it.q}</p>
+          <div class="flex gap-5 text-sm font-bold">
+            <label><input type="radio" name="tf${i}" value="true" onclick="${it.a===true?'playSuccess()':'playError()'}" class="accent-[#14B8A6]"> Verdadero</label>
+            <label><input type="radio" name="tf${i}" value="false" onclick="${it.a===false?'playSuccess()':'playError()'}" class="accent-[#FF4E8E]"> Falso</label>
+          </div>
+        </div>`).join('');
+    }
+
+    function gradeQuiz() {
+      let s = 0;
+      mcQ.forEach((it, i) => { const c = document.querySelector(`input[name="mc${i}"]:checked`); if (c && +c.value === it.a) s++; });
+      tfQ.forEach((it, i) => { const c = document.querySelector(`input[name="tf${i}"]:checked`); if (c && (c.value === 'true') === it.a) s++; });
+      const box = document.getElementById('quiz-result');
+      document.getElementById('quiz-score').textContent = s;
+      box.classList.remove('hidden', 'bg-[#DCFCE7]', 'bg-[#FEF3C7]');
+      if (s >= 6) {
+        box.classList.add('bg-[#DCFCE7]');
+        document.getElementById('quiz-feedback').textContent = '¡Aprobaste! Eres un excelente ciudadano digital.';
+        celebrate('¡Aprobaste la evaluación!');
+      } else {
+        box.classList.add('bg-[#FEF3C7]');
+        document.getElementById('quiz-feedback').textContent = 'Repasa la Guía de Estudio e inténtalo de nuevo.';
+        playError();
+      }
+    }
+
+    // --------- RÚBRICA ---------
+    function calcRubric() {
+      let t = 0;
+      document.querySelectorAll('.rub-s').forEach(s => t += +s.value * +s.dataset.w);
+      document.getElementById('rub-total').textContent = t.toFixed(1);
+    }
+
+    window.onload = function() {
+      renderQuiz();
+      calcRubric();
+    };
+  </script>
+</body>
+</html>
